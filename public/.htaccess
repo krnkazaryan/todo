@@ -1,0 +1,21 @@
+# Включаем движок перезаписи
+RewriteEngine On
+
+# Разрешаем доступ к файлам
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Перенаправляем все запросы на index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Настройки для безопасности
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Отключаем вывод версии PHP
+<IfModule mod_php7.c>
+    php_flag expose_php Off
+</IfModule>

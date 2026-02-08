@@ -1,0 +1,26 @@
+# Файл конфигурации
+.env
+
+# База данных SQLite
+*.db
+*.sqlite
+storage/
+data/
+
+# Логи
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Composer
+vendor/
+composer.lock
